@@ -397,6 +397,62 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
 .form-group textarea{height:110px;}
 .form-submit{background:var(--blue);color:#fff;border:none;padding:12px 28px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;border-radius:100px;cursor:pointer;transition:background .2s,transform .15s;}
 .form-submit:hover{background:var(--blue-hover);transform:translateY(-1px);}
+
+/* ── RESPONSIVE OVERRIDES (desktop grid / mobile stack) ── */
+html,body{max-width:100%;overflow-x:hidden;}
+img{max-width:100%;}
+@media(min-width:769px){
+  .cap-slider{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible;scroll-snap-type:none;padding-bottom:0;}
+  .cap-card{flex:none;min-width:0;}
+  .nt-slider{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;overflow:visible;scroll-snap-type:none;padding-bottom:0;}
+  .nt-card{flex:none;min-width:0;}
+  .cap-slider-arrow,.nt-slider-arrow,.cap-dots,.nt-dots{display:none!important;}
+}
+@media(max-width:768px){
+  .ai-search-section{padding:40px 20px;}
+  .ai-search-inner{grid-template-columns:1fr;gap:28px;}
+  .ai-search-inner>*{min-width:0;}
+  .ai-search-content .sec-h2{font-size:28px;letter-spacing:-.8px;}
+  .search-mock{padding:16px;}
+  .callout{flex-direction:column;align-items:flex-start;padding:18px;gap:12px;}
+  .cap-slider-wrap,.nt-slider-wrap{margin:0 -20px;padding:0;}
+  .cap-slider,.nt-slider{padding-left:20px;padding-right:20px;scroll-padding-left:20px;}
+  .cap-card{flex:0 0 78%;}
+  .nt-card{flex:0 0 86%;}
+  .flow-inner{min-width:0;}
+  .footer{padding:20px;}
+  .footer-inner{flex-direction:column;gap:12px;text-align:center;}
+  .footer-links{flex-wrap:wrap;justify-content:center;gap:12px;}
+  .flow-div-pill{white-space:normal;text-align:center;}
+}
+
+/* ── PROBLEM STRIP ── */
+.problem-strip{background:#090d2e;border-top:1px solid #090d2e;border-bottom:1px solid #090d2e;padding:24px 24px;}
+.problem-strip-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px 28px;flex-wrap:wrap;text-align:center;}
+.problem-strip-hl{font-size:20px;font-weight:800;letter-spacing:-.5px;color:#fff;}
+.problem-strip-hl .orange{color:var(--orange);}
+.problem-strip-sep{width:1px;height:26px;background:rgba(255,255,255,.25);}
+.problem-strip-sub{font-size:14px;color:rgba(255,255,255,.75);}
+.problem-strip-sub strong{color:var(--orange);}
+@media(max-width:768px){
+  .problem-strip{padding:18px 20px;}
+  .problem-strip-sep{display:none;}
+  .problem-strip-hl{font-size:19px;white-space:nowrap;}
+  .problem-strip-sub{font-size:13px;}
+}
+@media(max-width:360px){.problem-strip-hl{font-size:17px;}}
+
+/* ── HERO HEADLINE: two wide lines on desktop ── */
+@media(min-width:1101px){
+  .hero-inner{grid-template-columns:1.45fr 1fr;gap:40px;}
+  .hero h1{max-width:none;font-size:clamp(40px,3.9vw,54px);letter-spacing:-1.8px;line-height:1.08;white-space:nowrap;}
+  .hero h1 br.m{display:none;}
+  .hero-sub{max-width:520px;}
+}
+@media(min-width:769px) and (max-width:1100px){
+  .hero h1{max-width:none;font-size:40px;}
+  .hero h1 br.m{display:none;}
+}
 </style>
 </head>
 <body>
@@ -435,12 +491,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
 <section class="hero">
 <div class="hero-inner">
   <div>
-    <div class="hero-badge"><span class="hero-badge-dot"></span>Smart networking app</div>
-    <h1>LinkedIn shows<br>their title.<br><span class="blue">Connexa</span><br>remembers<br>their <span class="orange">story.</span></h1>
+    <div class="hero-badge"><span class="hero-badge-dot"></span>Network smarter</div>
+    <h1>LinkedIn shows <br class="m">their title.<br><span class="blue">Connexa</span> <br class="m">remembers <br class="m">their <span class="orange">story.</span></h1>
     <p class="hero-tagline">Your professional network is your biggest asset.</p>
     <p class="hero-sub">Capture contacts at events instantly, add context in the moment, and never lose a valuable connection again.</p>
     <div class="hero-pills">
-      <span class="pill"><strong>87%</strong> of networkers lose connections</span>
       <span class="pill"><span class="dot-o"></span>Voice notes linked to your contacts</span>
       <span class="pill"><strong>LinkedIn</strong> sync built-in</span>
     </div>
@@ -495,6 +550,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
   </div>
 </div>
 </section>
+<section class="problem-strip">
+  <div class="problem-strip-inner">
+    <div class="problem-strip-hl">You met 30 people. You'll remember&nbsp;<span class="orange">0.</span></div>
+    <div class="problem-strip-sep"></div>
+    <div class="problem-strip-sub"><strong>87%</strong> of networkers lose the connections they make in person. Don't be one of them.</div>
+  </div>
+</section>
+
 
 
 <!-- FLOW -->
@@ -519,7 +582,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
   <div style="margin-bottom:32px;">
     <div class="step-hd">
       <div class="step-num blue">1</div>
-      <div><div class="step-title">Capture the contact</div><div class="step-subtitle">4 ways — all take under 10 seconds</div></div>
+      <div><div class="step-title">Capture the contact with Connexa app</div><div class="step-subtitle">4 ways — all take under 10 seconds</div></div>
     </div>
     <div class="cap-slider-wrap" id="capWrap">
       <div class="cap-slider-arrow"><i class="ti ti-chevron-right"></i></div>
@@ -595,7 +658,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
           <div class="task-row"><div class="tchk done"><i class="ti ti-check" style="font-size:8px;color:#fff;"></i></div><span class="ttxt done">Send intro email</span></div>
           <div class="task-row"><div class="tchk done"><i class="ti ti-check" style="font-size:8px;color:#fff;"></i></div><span class="ttxt done">Send pitch deck</span></div>
           <div class="task-row"><div class="tchk"></div><span class="ttxt">Book a 30-min intro call</span><span class="tdate">Today</span></div>
-          <div class="task-row"><div class="tchk"></div><span class="ttxt">Share case study from SaaStr talk</span><span class="tdate">Thu</span></div>
+          <div class="task-row"><div class="tchk"></div><span class="ttxt">Share case study from SaaS talk</span><span class="tdate">Thu</span></div>
           <div class="task-row"><div class="tchk"></div><span class="ttxt">Follow up on proposal</span><span class="tdate">2 wks</span></div>
           <div class="add-task-btn"><i class="ti ti-plus" style="color:#fff;font-size:13px;"></i><span>Add Task</span></div>
         </div>
@@ -609,7 +672,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
         <div class="mock-box">
           <div style="font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:var(--faint);margin-bottom:8px;">Tags for Marcus Kim</div>
           <div class="tag-pill-row">
-            <span class="tag-pill" style="background:var(--blue-light);color:var(--blue);">🏙 SaaStr 2024</span>
+            <span class="tag-pill" style="background:var(--blue-light);color:var(--blue);">🏙 SaaS 2024</span>
             <span class="tag-pill" style="background:var(--orange-light);color:var(--orange-dark);">🔥 Hot lead</span>
             <span class="tag-pill" style="background:#f0fdf4;color:#15803d;">💼 Investor</span>
             <span class="tag-pill" style="background:#fdf4ff;color:#7c3aed;">🤝 Intro pending</span>
@@ -639,7 +702,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
       <div class="ai-feat-list">
         <div class="ai-feat">
           <div class="ai-feat-icon blue"><i class="ti ti-message-search"></i></div>
-          <div><h4>Search by keywords and conversation context</h4><p>Can't remember their name? Search "investor I met at SaaStr who liked our demo" — Connexa finds them.</p></div>
+          <div><h4>Search by keywords and conversation context</h4><p>Can't remember their name? Search "investor I met at SaaS who liked our demo" — Connexa finds them.</p></div>
         </div>
       </div>
     </div>
@@ -648,7 +711,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
         <div style="font-family:'Inter',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;">AI Search</div>
         <div class="search-mock-bar">
           <i class="ti ti-sparkles"></i>
-          <span class="search-mock-input">investor interested in our product at SaaStr...</span>
+          <span class="search-mock-input">investor SaaS</span>
           <span class="search-mock-ai">AI</span>
         </div>
         <div style="font-size:10px;color:rgba(255,255,255,.3);margin-bottom:10px;">2 results found</div>
@@ -657,14 +720,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);}
             <div class="sr-av sr-av-b">SJ</div>
             <div><div class="sr-name">Sarah Johnson</div><div class="sr-role">VP Product · Stripe</div></div>
           </div>
-          <div class="sr-note">Met at <span class="sr-highlight">SaaStr 2025</span> · "Very <span class="sr-highlight">interested in our product</span>, wants a demo next week. Follow up Friday."</div>
+          <div class="sr-note">Met at <span class="sr-highlight">SaaS 2025</span> · "Very interested in our product, wants a demo next week. Follow up Friday."</div>
         </div>
         <div class="search-result">
           <div class="search-result-top">
             <div class="sr-av sr-av-o">DL</div>
             <div><div class="sr-name">Daniel Lee</div><div class="sr-role">Partner · Sequoia</div></div>
           </div>
-          <div class="sr-note">Met at <span class="sr-highlight">SaaStr 2025</span> · "<span class="sr-highlight">Investor</span>, liked the pitch. Intro'd to their analyst."</div>
+          <div class="sr-note">Met at <span class="sr-highlight">SaaS 2025</span> · "<span class="sr-highlight">Investor</span>, liked the pitch. Intro'd to their analyst."</div>
         </div>
         <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,.07);padding-top:12px;display:flex;align-items:center;gap:8px;">
           <i class="ti ti-bulb" style="color:var(--orange);font-size:14px;"></i>
