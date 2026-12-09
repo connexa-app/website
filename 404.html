@@ -1270,7 +1270,22 @@ function initSlider(sliderId, dotsId, wrapId, cardSel, dotSel, arrowSel){
 initSlider('capSlider','capDots','capWrap','.cap-card','.cap-dot','.cap-slider-arrow');
 initSlider('ntSlider','ntDots','ntWrap','.nt-card','.nt-dot','.nt-slider-arrow');
 
-function submitSupportForm(e){
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/yuliia@getconnexa.app';
+async function sendForm(fields, subject){
+  const res = await fetch(FORM_ENDPOINT,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(Object.assign({_subject:subject,_template:'table',_captcha:'false'},fields))
+  });
+  const data = await res.json().catch(()=>({}));
+  if(!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message||'send failed');
+}
+function formError(btn, label){
+  btn.disabled = false;
+  btn.textContent = label;
+  alert("Sorry, your message could not be sent. Please email us directly at yuliia@getconnexa.app");
+}
+async function submitSupportForm(e){
   e.preventDefault();
   const first = document.getElementById('sf-first').value;
   const last = document.getElementById('sf-last').value;
@@ -1280,15 +1295,14 @@ function submitSupportForm(e){
   const btn = document.getElementById('sf-submit');
   btn.disabled = true;
   btn.textContent = 'Sending…';
-  const mailSubject = encodeURIComponent('[Support] ' + subject + ' — from ' + first + ' ' + last);
-  const mailBody = encodeURIComponent('From: ' + first + ' ' + last + '\nEmail: ' + email + '\nSubject: ' + subject + '\n\n' + msg);
-  window.location.href = 'mailto:yuliia@getconnexa.app?subject=' + mailSubject + '&body=' + mailBody;
-  setTimeout(()=>{
+  try{
+    await sendForm({name:first+' '+last, email:email, topic:subject, message:msg, _replyto:email},
+                   '[Support] '+subject+' — '+first+' '+last);
     document.getElementById('supportForm').style.display = 'none';
     document.getElementById('sf-thanks').style.display = 'block';
-  }, 500);
+  }catch(err){ formError(btn,'Send message'); }
 }
-function submitFounderForm(e){
+async function submitFounderForm(e){
   e.preventDefault();
   const name = document.getElementById('ff-name').value;
   const email = document.getElementById('ff-email').value;
@@ -1296,14 +1310,12 @@ function submitFounderForm(e){
   const btn = document.getElementById('ff-submit');
   btn.disabled = true;
   btn.textContent = 'Sending…';
-  // mailto fallback — opens email client with pre-filled content
-  const subject = encodeURIComponent('Connexa website message from ' + name);
-  const body = encodeURIComponent('From: ' + name + '\nEmail: ' + email + '\n\n' + msg);
-  window.location.href = 'mailto:yuliia@getconnexa.app?subject=' + subject + '&body=' + body;
-  setTimeout(()=>{
+  try{
+    await sendForm({name:name, email:email, message:msg, _replyto:email},
+                   'Connexa website message from '+name);
     document.getElementById('ff-thanks').style.display = 'block';
     btn.style.display = 'none';
-  }, 500);
+  }catch(err){ formError(btn,'Send message →'); }
 }
 function toggleFaq(el){
   const item=el.closest('.faq-item');
