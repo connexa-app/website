@@ -461,6 +461,15 @@ img{max-width:100%;}
      SHARED NAV (rendered per page via JS)
 ════════════════════════════════════════ -->
 
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMobileMenu()">Home</a>
+  <a onclick="showPage('faq');toggleMobileMenu()">FAQ</a>
+  <a onclick="showPage('privacy');toggleMobileMenu()">Privacy policy</a>
+  <a onclick="showPage('terms');toggleMobileMenu()">Subscription terms</a>
+  <a onclick="showPage('support');toggleMobileMenu()">Support</a>
+  <button class="mobile-dl-btn" onclick="document.querySelector('.store-btns a')?.click();toggleMobileMenu()">Download app</button>
+</div>
+
 <!-- ══ HOME PAGE ══ -->
 <div class="page active" id="page-home">
 <nav class="nav">
@@ -479,14 +488,7 @@ img{max-width:100%;}
   <button class="nav-hamburger" onclick="toggleMobileMenu()" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
   </div>
 </nav>
-<div class="mobile-menu" id="mobileMenu">
-  <a onclick="showPage('home');toggleMobileMenu()">Home</a>
-  <a onclick="showPage('faq');toggleMobileMenu()">FAQ</a>
-  <a onclick="showPage('privacy');toggleMobileMenu()">Privacy policy</a>
-  <a onclick="showPage('terms');toggleMobileMenu()">Subscription terms</a>
-  <a onclick="showPage('support');toggleMobileMenu()">Support</a>
-  <button class="mobile-dl-btn" onclick="document.querySelector('.store-btns a')?.click();toggleMobileMenu()">Download app</button>
-</div>
+
 
 <section class="hero">
 <div class="hero-inner">
@@ -1143,8 +1145,8 @@ img{max-width:100%;}
   <div class="support-grid">
     <div class="support-card">
       <div class="support-card-icon"><i class="ti ti-mail"></i></div>
-      <h3>Email us</h3>
-      <p>Send us a message at <strong>connexa.develop@gmail.com</strong> and we'll get back to you within 24 hours.</p>
+      <h3>Message us</h3>
+      <p>Send us a message using the form below and we'll get back to you within 24 hours.</p>
     </div>
     <div class="support-card">
       <div class="support-card-icon"><i class="ti ti-book"></i></div>
@@ -1270,15 +1272,16 @@ function initSlider(sliderId, dotsId, wrapId, cardSel, dotSel, arrowSel){
 initSlider('capSlider','capDots','capWrap','.cap-card','.cap-dot','.cap-slider-arrow');
 initSlider('ntSlider','ntDots','ntWrap','.nt-card','.nt-dot','.nt-slider-arrow');
 
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/yuliia@getconnexa.app';
-async function sendForm(fields, subject){
-  const res = await fetch(FORM_ENDPOINT,{
+const WEB3FORMS_KEY_HOME = 'dfd83cc6-5a53-42e6-b025-35c6f75061bb';
+const WEB3FORMS_KEY_SUPPORT = 'c78693f5-ae5c-4f5b-96d0-bb796fc60786';
+async function sendForm(fields, subject, key){
+  const res = await fetch('https://api.web3forms.com/submit',{
     method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify(Object.assign({_subject:subject,_template:'table',_captcha:'false'},fields))
+    body:JSON.stringify(Object.assign({access_key:key, subject:subject, from_name:'Connexa website'},fields))
   });
   const data = await res.json().catch(()=>({}));
-  if(!res.ok || data.success === 'false' || data.success === false) throw new Error(data.message||'send failed');
+  if(!res.ok || !data.success) throw new Error(data.message||'send failed');
 }
 function formError(btn, label){
   btn.disabled = false;
@@ -1297,7 +1300,7 @@ async function submitSupportForm(e){
   btn.textContent = 'Sending…';
   try{
     await sendForm({name:first+' '+last, email:email, topic:subject, message:msg, _replyto:email},
-                   '[Support] '+subject+' — '+first+' '+last);
+                   '[Support] '+subject+' — '+first+' '+last, WEB3FORMS_KEY_SUPPORT);
     document.getElementById('supportForm').style.display = 'none';
     document.getElementById('sf-thanks').style.display = 'block';
   }catch(err){ formError(btn,'Send message'); }
@@ -1312,7 +1315,7 @@ async function submitFounderForm(e){
   btn.textContent = 'Sending…';
   try{
     await sendForm({name:name, email:email, message:msg, _replyto:email},
-                   'Connexa website message from '+name);
+                   'Connexa website message from '+name, WEB3FORMS_KEY_HOME);
     document.getElementById('ff-thanks').style.display = 'block';
     btn.style.display = 'none';
   }catch(err){ formError(btn,'Send message →'); }
